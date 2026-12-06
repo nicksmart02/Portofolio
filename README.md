@@ -33,7 +33,8 @@ portofolio/
     │   └── thumbs/                 ← miniatures JPG affichées sur les cartes
     ├── projects/                   ← fiches PDF des projets (« Voir détails »)
     │   └── thumbs/                 ← miniatures (affichage mobile)
-    └── cv/                         ← déposez votre CV ici
+    ├── img/                        ← photo de profil (WebP + JPG) et image de partage og-image.jpg
+    └── cv/                         ← CV téléchargeable
 ```
 
 ---
@@ -131,7 +132,33 @@ Le compteur, les filtres et le terminal se mettent à jour tout seuls.
 
 ---
 
-## 🌐 Mise en ligne (gratuite)
+## 🌐 Mise en ligne sur GitHub Pages
 
-- **GitHub Pages** : poussez le dossier dans un dépôt → *Settings › Pages* → branche `main`.
-- **Netlify / Vercel** : glissez-déposez le dossier `portofolio`.
+1. Créez un dépôt **public** nommé exactement **`nicksmart02.github.io`** (sans README).
+   → le site sera servi à la racine : <https://nicksmart02.github.io/>
+2. Envoyez le **contenu** du dossier `portofolio` (pas le dossier lui-même) : `index.html` doit être **à la racine** du dépôt.
+3. *Settings › Pages* → **Source : Deploy from a branch** → branche **`main`**, dossier **`/ (root)`** → *Save*.
+4. Attendez 1 à 3 minutes (onglet *Actions* → « pages build and deployment » doit être vert).
+
+Depuis PowerShell :
+
+```powershell
+cd D:\Github\portofolio
+git init -b main
+git add .
+git commit -m "Portfolio"
+git remote add origin https://github.com/nicksmart02/nicksmart02.github.io.git
+git push -u origin main
+```
+
+### Pourquoi une erreur 404 ?
+
+| Cause | Solution |
+|---|---|
+| Dépôt **privé** (GitHub Pages est réservé aux dépôts publics sur un compte gratuit) | *Settings › General › Danger Zone › Change visibility* → Public |
+| Pages **non activé** ou mauvaise branche / mauvais dossier | *Settings › Pages* → `main` + `/ (root)` |
+| Le **dossier** `portofolio/` a été envoyé au lieu de son contenu → `index.html` n'est pas à la racine | Déplacez les fichiers à la racine, ou ouvrez `…/portofolio/` |
+| Mauvaise URL : un dépôt `Portfolio` est servi à `https://nicksmart02.github.io/Portfolio/` (sensible à la casse) | Utilisez l'URL indiquée dans *Settings › Pages* |
+| Déploiement pas encore terminé | Attendez la fin dans l'onglet *Actions* |
+
+Le fichier `.nojekyll` (vide) désactive le traitement Jekyll de GitHub : gardez-le.
