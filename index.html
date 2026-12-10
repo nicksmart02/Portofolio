@@ -388,28 +388,31 @@
        9. CERTIFICATIONS
        ===================================================================== */
     .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .cert-card { overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s, border-color .35s; }
+    /* Fiches d'identification (aucun fichier n'est affiché ni téléchargeable) */
+    .cert-card { position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s, border-color .35s; }
+    .cert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); }
     .cert-card:hover { transform: translateY(-8px); box-shadow: var(--glow); border-color: var(--border-strong); }
     .cert-card.hide { display: none; }
     .cert-card.fade-in { animation: fadeIn .45s ease both; }
-    .cert-preview { position: relative; height: 190px; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--border); cursor: zoom-in; display: block; width: 100%; }
-    .cert-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease, filter .4s; filter: saturate(.9); }
-    .cert-card:hover .cert-preview img { transform: scale(1.06); filter: saturate(1.05); }
-    .cert-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55)); }
-    .cert-preview .overlay { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; opacity: 0; transition: opacity .3s; background: rgba(var(--primary-rgb), .25); }
-    .cert-preview .overlay span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .85rem; font-weight: 600; }
-    .cert-preview .overlay svg { width: 18px; height: 18px; }
-    .cert-card:hover .overlay, .cert-preview:focus-visible .overlay { opacity: 1; }
-    .cert-preview .chip { position: absolute; top: 12px; left: 12px; z-index: 3; background: rgba(0,0,0,.55); color: #fff; border-color: rgba(255,255,255,.2); backdrop-filter: blur(6px); }
-    .cert-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .cert-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 22px 0; }
+    .cert-ico { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: rgba(var(--primary-rgb), .12); color: var(--primary); transition: transform .3s; }
+    .cert-card:hover .cert-ico { transform: rotate(-6deg) scale(1.06); }
+    .cert-ico svg { width: 24px; height: 24px; }
+    .cert-card[data-type="formation"] .cert-ico { background: rgba(var(--secondary-rgb), .12); color: var(--secondary); }
+    .cert-card[data-type="stage"] .cert-ico { background: rgba(var(--accent-rgb), .12); color: var(--accent); }
+    .cert-card[data-type="diplome"] .cert-ico { background: var(--grad); color: #fff; }
+    .cert-body { padding: 16px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .cert-ref { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-bottom: 14px; font-size: .8rem; }
+    .cert-ref dt { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: .74rem; padding-top: 1px; }
+    .cert-ref dd { color: var(--text-strong); }
+    .cert-verified { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--success); font-family: 'JetBrains Mono', monospace; }
+    .cert-verified svg { width: 15px; height: 15px; }
     .cert-issuer { font-family: 'JetBrains Mono', monospace; font-size: .76rem; color: var(--primary); margin-bottom: 6px; }
     .cert-body h3 { font-size: 1.03rem; margin-bottom: 8px; }
     .cert-body p { color: var(--muted); font-size: .86rem; margin-bottom: 14px; flex: 1; }
     .cert-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
     .cert-date { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
     .cert-date svg { width: 15px; height: 15px; }
-    .cert-actions { display: flex; gap: 8px; }
-    .cert-actions .icon-btn { width: 38px; height: 38px; border-radius: 10px; }
     .scores { display: grid; gap: 6px; margin-bottom: 14px; }
     .score { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: .78rem; color: var(--muted); align-items: center; }
     .score b { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
@@ -862,7 +865,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">05 // certs</span>
           <h2 class="section-title">Certifications &amp; <span class="gradient-text">diplômes</span></h2>
-          <p class="section-sub">Documents officiels : cliquez sur un aperçu pour l'ouvrir, ou téléchargez le PDF.</p>
+          <p class="section-sub">Diplômes, certifications et attestations obtenus. Les justificatifs sont disponibles sur demande.</p>
         </div>
         <div class="filters reveal" id="certFilters" role="toolbar" aria-label="Filtrer les certifications"><!-- généré en JS --></div>
         <div class="certs-grid" id="certsGrid"><!-- généré en JS --></div>
@@ -987,7 +990,7 @@
 
   <button class="to-top" id="toTop" aria-label="Revenir en haut"><svg><use href="#i-up"/></svg></button>
 
-  <!-- Modale générique (projets + certifications) -->
+  <!-- Modale des fiches projets (PDF) -->
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1106,36 +1109,46 @@
   const PROJECT_CATS = { all: 'Tous', detection: 'Détection', vuln: 'Vulnérabilités', web: 'Web', hardening: 'Hardening', network: 'Réseau' };
 
   /* ---------- 4. CERTIFICATIONS / DIPLÔMES / ATTESTATIONS --------------- */
-  // Fichiers dans assets/certifications/ (miniatures dans thumbs/)
+  // Identification uniquement : aucun fichier n'est publié.
+  // ref : lignes « libellé → valeur » affichées sur la fiche (facultatif)
   const CERTS = [
-    { file: 'cisco-intro-cybersecurite-2026', type: 'certification',
+    { id: 'cisco-intro-cybersecurite', type: 'certification',
       title: 'Introduction à la cybersécurité', issuer: 'Cisco Networking Academy', date: 'Février 2026', sort: '2026-02-20',
-      desc: 'Menaces, attaques et vulnérabilités, protection des données personnelles et des organisations, carrières en cybersécurité.' },
-    { file: 'secnumacademie-anssi-2024', type: 'certification',
-      title: 'SecNumacadémie — Attestation de suivi', issuer: 'ANSSI · SecNumacadémie', date: 'Décembre 2024', sort: '2024-12-11',
-      desc: 'MOOC officiel de l\'ANSSI : 4 modules validés.',
+      desc: 'Menaces, attaques et vulnérabilités, protection des données personnelles et des organisations.',
+      ref: [['Document', 'Certificat de réussite'], ['Programme', 'Cisco Networking Academy'], ['Obtenu le', '20 février 2026']] },
+    { id: 'secnumacademie', type: 'certification',
+      title: 'SecNumacadémie', issuer: 'ANSSI', date: 'Décembre 2024', sort: '2024-12-11',
+      desc: "MOOC officiel de l'Agence nationale de la sécurité des systèmes d'information : 4 modules validés.",
+      ref: [['Document', 'Attestation de suivi'], ['Délivrée le', '11 décembre 2024']],
       scores: [['Panorama de la SSI', '88 %'], ["Sécurité de l'authentification", '92 %'], ['Sécurité sur Internet', '90 %'], ['Poste de travail & nomadisme', '92 %']] },
-    { file: 'brainlinks-cybersecurite-2023', type: 'certification',
-      title: 'Certificat de compétences — Base de la cybersécurité', issuer: 'Brain Links × SAM Télécommunication', date: 'Novembre 2023', sort: '2023-11-25',
-      desc: 'Formation pratique : protection et surveillance des ordinateurs et des smartphones.' },
-    { file: 'aefts-wifi-mikrotik-videosurveillance-2024', type: 'formation',
+    { id: 'brainlinks-cybersecurite', type: 'certification',
+      title: 'Base de la cybersécurité', issuer: 'Brain Links × SAM Télécommunication', date: 'Novembre 2023', sort: '2023-11-25',
+      desc: 'Formation pratique : protection et surveillance des ordinateurs et des smartphones.',
+      ref: [['Document', 'Certificat de compétences'], ['Délivré le', '25 novembre 2023 · Lomé']] },
+    { id: 'aefts-wifi-videosurveillance', type: 'formation',
       title: 'Wi-Fi Zone MikroTik & vidéosurveillance', issuer: 'AEFTS — Lomé', date: 'Août 2024', sort: '2024-08-16',
-      desc: 'Déploiement et configuration de Wi-Fi Zone sous MikroTik ; déploiement et câblage de caméras de surveillance.' },
-    { file: 'aefts-stage-formation-it-2023', type: 'formation',
+      desc: 'Déploiement et configuration de Wi-Fi Zone sous MikroTik ; déploiement et câblage de caméras de surveillance.',
+      ref: [['Document', 'Attestation de formation'], ['Période', '12 – 16 août 2024']] },
+    { id: 'aefts-stage-formation-it', type: 'formation',
       title: 'Stage-formation IT de perfectionnement', issuer: 'AEFTS — Lomé', date: 'Juillet 2023', sort: '2023-07-21',
-      desc: 'Maintenance informatique, câblage et administration de réseau local, initiation au développement web.' },
-    { file: 'stage-orabank-2026', type: 'stage',
-      title: 'Attestation de stage — Direction des Systèmes d\'Information', issuer: 'Orabank Togo', date: 'Oct. – Nov. 2026', sort: '2026-11-30',
-      desc: 'Stage au sein de la DSI d\'Orabank Togo, du 5 octobre au 30 novembre 2026.' },
-    { file: 'stage-control-parks-2025', type: 'stage',
-      title: 'Attestation de stage — Département des Opérations', issuer: 'Control Parks Togo', date: 'Fév. – Sept. 2025', sort: '2025-09-26',
-      desc: 'Stage de six mois comme analyste OnBoardComputer ; sérieux, assiduité et discipline soulignés par la direction.' },
-    { file: 'bts-administrateur-reseaux-2024', type: 'diplome',
-      title: 'BTS Administrateur de Réseaux Locaux d\'Entreprise', issuer: 'Office des Examens Professionnels du Supérieur', date: 'Juillet 2024', sort: '2024-07-22',
-      desc: 'Attestation d\'admissibilité au Brevet de Technicien Supérieur (session juillet 2024).' },
-    { file: 'baccalaureat-serie-d-2020', type: 'diplome',
-      title: 'Baccalauréat série D — Mention Assez Bien', issuer: 'Office du Baccalauréat — Togo', date: 'Octobre 2020', sort: '2020-10-10',
-      desc: 'Baccalauréat de l\'enseignement du secondaire, série D (mathématiques et sciences de la nature).' },
+      desc: 'Maintenance informatique, câblage et administration de réseau local, initiation au développement web.',
+      ref: [['Document', 'Attestation de stage-formation'], ['Période', '10 – 21 juillet 2023']] },
+    { id: 'stage-orabank', type: 'stage',
+      title: "Stage — Direction des Systèmes d'Information", issuer: 'Orabank Togo', date: 'Oct. – Nov. 2026', sort: '2026-11-30',
+      desc: "Stage au sein de la DSI d'Orabank Togo.",
+      ref: [['Document', 'Attestation de stage'], ['Période', '5 octobre – 30 novembre 2026']] },
+    { id: 'stage-control-parks', type: 'stage',
+      title: 'Stage — Analyste OnBoardComputer', issuer: 'Control Parks Togo', date: 'Fév. – Sept. 2025', sort: '2025-09-26',
+      desc: 'Département des Opérations ; sérieux, assiduité et discipline soulignés par la direction.',
+      ref: [['Document', 'Attestation de stage'], ['Période', '3 février – 26 septembre 2025']] },
+    { id: 'bts-reseaux', type: 'diplome',
+      title: "BTS Administrateur de Réseaux Locaux d'Entreprise", issuer: 'Office des Examens Professionnels du Supérieur (OEPS)', date: 'Juillet 2024', sort: '2024-07-22',
+      desc: "Brevet de Technicien Supérieur — formation suivie à l'École Supérieure des Affaires (ESA), Lomé.",
+      ref: [['Diplôme', 'Brevet de Technicien Supérieur'], ['Filière', "Administrateur de Réseaux Locaux d'Entreprise"], ['Session', 'Juillet 2024'], ['Statut', 'Admissible']] },
+    { id: 'baccalaureat', type: 'diplome',
+      title: 'Baccalauréat de l\'enseignement du secondaire', issuer: 'Office du Baccalauréat — Togo', date: 'Octobre 2020', sort: '2020-10-10',
+      desc: 'Série D : mathématiques et sciences de la nature.',
+      ref: [['Diplôme', 'Baccalauréat (BAC II)'], ['Série', 'D — Mathématiques et sciences de la nature'], ['Session', 'Septembre 2020'], ['Mention', 'Assez Bien']] },
   ];
   const CERT_TYPES = { all: 'Tous', certification: 'Certifications', formation: 'Formations', stage: 'Stages', diplome: 'Diplômes' };
 
@@ -1180,8 +1193,6 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } },
   };
-  const certPath = (c) => `assets/certifications/${c.file}.pdf`;
-  const certThumb = (c) => `assets/certifications/thumbs/${c.file}.jpg`;
   const projectPdf = (p) => `assets/projects/${p.id}.pdf`;
   const projectThumb = (p) => `assets/projects/thumbs/${p.id}.jpg`;
   const handleOf = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -1567,33 +1578,28 @@
   function renderCerts() {
     const grid = $('#certsGrid');
     const sorted = [...CERTS].sort((a, b) => b.sort.localeCompare(a.sort));
+    const icons = { certification: 'i-award', formation: 'i-layers', stage: 'i-briefcase', diplome: 'i-grad' };
+    // Seules les informations d'identification sont affichées : aucun fichier.
     grid.innerHTML = sorted.map((c, i) => `
       <article class="cert-card glass reveal" data-type="${c.type}" data-delay="${i % 3}">
-        <button class="cert-preview" data-cert="${c.file}" aria-label="Aperçu : ${esc(c.title)}">
-          <img src="${certThumb(c)}" alt="Aperçu du document : ${esc(c.title)}" loading="lazy" width="300" height="190">
-          <span class="chip">${esc(CERT_TYPES[c.type])}</span>
-          <span class="overlay"><span>${icon('i-eye')} Aperçu PDF</span></span>
-        </button>
+        <div class="cert-head">
+          <span class="cert-ico">${icon(icons[c.type])}</span>
+          <span class="chip ${c.type === 'formation' ? 'alt' : c.type === 'stage' || c.type === 'diplome' ? 'ok' : ''}">${esc(CERT_TYPES[c.type])}</span>
+        </div>
         <div class="cert-body">
           <div class="cert-issuer">${esc(c.issuer)}</div>
           <h3>${esc(c.title)}</h3>
           <p>${esc(c.desc)}</p>
+          ${c.ref ? `<dl class="cert-ref">${c.ref.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
           ${c.scores ? `<div class="scores">${c.scores.map(([m, s]) => `<div class="score"><span>${esc(m)}</span><b>${s}</b></div>`).join('')}</div>` : ''}
           <div class="cert-meta">
             <span class="cert-date">${icon('i-calendar')} ${esc(c.date)}</span>
-            <div class="cert-actions">
-              <button class="icon-btn" data-cert="${c.file}" aria-label="Aperçu PDF — ${esc(c.title)}" title="Aperçu">${icon('i-eye')}</button>
-              <a class="icon-btn" href="${certPath(c)}" download aria-label="Télécharger — ${esc(c.title)}" title="Télécharger le PDF">${icon('i-download')}</a>
-            </div>
+            <span class="cert-verified" title="Justificatif disponible sur demande">${icon('i-check')} Sur demande</span>
           </div>
         </div>
       </article>`).join('');
 
     renderFilters($('#certFilters'), CERT_TYPES, CERTS, 'type', (f) => applyFilter($$('.cert-card', grid), 'type', f));
-    grid.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-cert]');
-      if (btn) openCert(btn.dataset.cert, btn);
-    });
   }
 
   /* ======================================================================
@@ -1662,12 +1668,6 @@
         <a class="btn btn-primary btn-sm" href="${projectPdf(p)}" download>${icon('i-download')} Télécharger le PDF</a>
       </div>`;
     modal.open({ title: p.title, sub: `projet // ${PROJECT_CATS[p.cat].toLowerCase()}`, info, pdf: projectPdf(p), thumb: projectThumb(p), opener });
-  }
-
-  function openCert(file, opener) {
-    const c = CERTS.find((x) => x.file === file);
-    if (!c) return;
-    modal.open({ title: c.title, sub: `${c.issuer} · ${c.date}`, pdf: certPath(c), thumb: certThumb(c), opener });
   }
 
   /* ======================================================================

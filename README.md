@@ -29,8 +29,6 @@ portofolio/
 ├── index.html                      ← tout le site (HTML + CSS + JS)
 ├── README.md
 └── assets/
-    ├── certifications/             ← diplômes, certificats, attestations (PDF)
-    │   └── thumbs/                 ← miniatures JPG affichées sur les cartes
     ├── projects/                   ← fiches PDF des projets (« Voir détails »)
     │   └── thumbs/                 ← miniatures (affichage mobile)
     ├── img/                        ← photo de profil (WebP + JPG) et image de partage og-image.jpg
@@ -70,7 +68,7 @@ Pour chaque projet (`PROJECTS`), renseignez `github` et `demo` quand ils existen
 | 4 | **Compétences** | 3 groupes de barres de progression animées + nuage d'outils |
 | 5 | **Projets** | 7 cartes filtrables · « Voir détails » ouvre la **fiche PDF** · icône ⬇ à droite de GitHub = **téléchargement du PDF** |
 | 6 | **Parcours** | Timeline verticale animée (stages, formations, diplômes) |
-| 7 | **Certifications** | 9 documents réels, filtrables, avec **aperçu PDF** et **téléchargement** |
+| 7 | **Certifications** | 9 fiches d'identification filtrables (diplômes, certifications, formations, stages) — **aucun fichier publié**, justificatifs sur demande |
 | 8 | **Terminal** | Shell interactif (historique ↑↓, Tab, Ctrl+L, Ctrl+/) |
 | 9 | **Contact** | Formulaire validé en temps réel (ouvre la messagerie, sans serveur) |
 | 10 | **Footer** | Navigation, réseaux, copyright |
@@ -96,14 +94,14 @@ Toutes les couleurs passent par des **variables CSS** (`:root` / `[data-theme="l
 
 ## 🏅 Ajouter une certification
 
-1. Copiez le PDF dans `assets/certifications/` (nom sans espaces ni accents, ex. `ccna-2027.pdf`).
-2. Ajoutez une miniature `assets/certifications/thumbs/ccna-2027.jpg` (capture de la 1ʳᵉ page).
-3. Ajoutez une entrée dans le tableau `CERTS` de `index.html` :
+Les certifications sont affichées comme **fiches d'identification** : aucun fichier (PDF, scan) n'est mis en ligne.
+Ajoutez simplement une entrée dans le tableau `CERTS` de `index.html` :
 
 ```js
-{ file: 'ccna-2027', type: 'certification',   // certification | formation | stage | diplome
+{ id: 'ccna', type: 'certification',            // certification | formation | stage | diplome
   title: 'CCNA', issuer: 'Cisco', date: 'Mars 2027', sort: '2027-03-15',
-  desc: 'Description courte.' },
+  desc: 'Description courte.',
+  ref: [['Document', 'Certificat'], ['Obtenu le', '15 mars 2027']] },   // lignes d'identification (facultatif)
 ```
 
 Le compteur, les filtres et le terminal se mettent à jour tout seuls.
@@ -112,8 +110,7 @@ Le compteur, les filtres et le terminal se mettent à jour tout seuls.
 
 ## 🔒 Confidentialité
 
-- Les documents de `assets/certifications/` sont des **copies** : les originaux de `D:\Docs` n'ont pas été modifiés.
-- Sur les copies du **BAC** et du **BTS**, la **date et le lieu de naissance** (et le n° de table du BAC) ont été **masqués définitivement** avant publication.
+- **Aucun diplôme, certificat ou attestation n'est publié** : le site n'affiche que leurs informations d'identification (intitulé, organisme, date, mention). Les originaux restent dans `D:\Docs`.
 - Le CV (`assets/cv/`) contient le **numéro de téléphone et l'email** : ils seront publics une fois le site en ligne.
 - Les fiches de `assets/projects/` sont des **fiches de synthèse** : remplacez-les par vos vrais rapports en gardant le même nom de fichier.
 
